@@ -195,9 +195,9 @@
       .work a:visited .name { color: var(--text); }
 
       /* Fields: three quiet columns instead of a tall list */
-      ul.fields { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+      ul.fields { display: flex; flex-wrap: nowrap; gap: 0 18px; white-space: nowrap; }
       ul.fields li { font-size: 17px; padding: 2px 0; }
-      ul.fields li:not(:last-child)::after { content: " ·"; color: var(--accent); margin-left: 28px; }
+      ul.fields li:not(:last-child)::after { content: " ·"; color: var(--accent); margin-left: 18px; }
 
       /* Work: whole row is the tap target, arrow always visible */
       .work li {
