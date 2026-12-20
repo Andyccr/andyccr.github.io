@@ -2,7 +2,9 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfcfc">
+  <meta name="description" content="格理悟道 · Andy Chen — 在现象背后寻找结构，探索智能如何从简单中涌现。">
   <title>格理悟道 · Andy Chen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -146,17 +148,102 @@
     .foot .back { grid-column: 1 / span 6; }
     .foot .copy { grid-column: 7 / span 6; text-align: right; }
 
+    /* ---------- Mobile ---------- */
     @media screen and (max-width: 700px) {
-      .grid { padding: 0 20px; column-gap: 0; }
+      html { -webkit-text-size-adjust: 100%; }
+      body { -webkit-tap-highlight-color: transparent; }
+
+      .grid {
+        padding-left: max(20px, env(safe-area-inset-left));
+        padding-right: max(20px, env(safe-area-inset-right));
+        column-gap: 0;
+      }
+
+      /* Masthead: compact, meta becomes one quiet line */
+      .masthead { padding-top: 48px; padding-bottom: 36px; }
       .masthead .title { grid-column: 1 / span 12; }
-      .masthead .meta { grid-column: 1 / span 12; text-align: left; margin-top: 18px; }
-      .masthead h1 { font-size: 32px; }
-      .row .label { grid-column: 1 / span 12; margin-bottom: 18px; }
+      .masthead h1 { font-size: 34px; letter-spacing: 0.06em; }
+      .masthead .sub { margin-top: 8px; font-size: 14px; }
+      .masthead .meta {
+        grid-column: 1 / span 12;
+        text-align: left;
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 11px;
+        line-height: 1.9;
+        letter-spacing: 0.14em;
+      }
+      .masthead .meta br { display: none; }
+      .masthead .meta span + span::before { content: " · "; color: var(--accent); }
+
+      /* Section label: number and title on one line */
+      .row { padding: 22px 0 26px; }
+      .row .label {
+        grid-column: 1 / span 12;
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .row .num { margin-bottom: 0; }
       .row .body { grid-column: 1 / span 12; }
-      .work li { grid-template-columns: 28px 1fr; column-gap: 10px; padding-right: 24px; }
-      .links a { display: inline-block; margin: 0 18px 12px 0; }
-      .foot .back { grid-column: 1 / span 12; }
-      .foot .copy { grid-column: 1 / span 12; text-align: left; margin-top: 10px; }
+      .row .body p { max-width: none; }
+      .lead { font-size: 19px; line-height: 1.85; }
+
+      /* Fields: three quiet columns instead of a tall list */
+      ul.fields { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+      ul.fields li { font-size: 17px; padding: 2px 0; }
+
+      /* Work: whole row is the tap target, arrow always visible */
+      .work li {
+        grid-template-columns: 30px 1fr;
+        column-gap: 8px;
+        padding: 0 30px 0 0;
+      }
+      .work li::after { opacity: 1; transform: translateY(-50%); color: var(--muted); }
+      .work li:active { border-bottom-color: var(--accent); background: rgba(25, 118, 210, 0.05); }
+      .work li:active::after { color: var(--accent); }
+      .work a {
+        display: block;
+        padding: 16px 0;
+        min-height: 48px;
+      }
+      .work .idx { padding-top: 18px; }
+      .work .name { font-size: 17px; }
+      .work .desc { margin-top: 3px; font-size: 13.5px; line-height: 1.55; }
+
+      /* Elsewhere: full-width rows, easy to tap */
+      .links { margin: 0; }
+      .links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0;
+        padding: 15px 2px;
+        min-height: 48px;
+        font-size: 16px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        text-decoration: none;
+      }
+      .links a:last-child { border-bottom-color: transparent; }
+      .links a::after { content: "→"; color: var(--muted); }
+      .links a:active { color: var(--accent); background: rgba(25, 118, 210, 0.05); }
+      .links a:active::after { color: var(--accent); }
+
+      .foot {
+        margin-top: 8px;
+        padding: 22px 0 calc(40px + env(safe-area-inset-bottom));
+      }
+      .foot .back { display: none; }
+      .foot .copy { grid-column: 1 / span 12; text-align: left; margin-top: 0; }
+    }
+
+    @media screen and (max-width: 380px) {
+      .masthead h1 { font-size: 30px; }
+      .lead { font-size: 18px; }
+      ul.fields { gap: 8px 20px; }
+      ul.fields li { font-size: 16px; }
     }
   </style>
 </head>
@@ -166,7 +253,7 @@
       <h1>格理悟道</h1>
       <p class="sub">Andy Chen</p>
     </div>
-    <div class="meta">Computer Science<br>Artificial Intelligence<br>Complex Systems</div>
+    <div class="meta"><span>Computer Science</span><br><span>Artificial Intelligence</span><br><span>Complex Systems</span></div>
   </header>
 
   <section class="grid row">
