@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fcfcfc">
   <meta name="description" content="格理悟道 · Andy Chen — 在现象背后寻找结构，探索智能如何从简单中涌现。">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var t=localStorage.getItem('andyccr-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1b1a18':'#fcfcfc';}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
   <title>格理悟道 · Andy Chen</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -101,7 +103,7 @@
       grid-template-columns: 40px 1fr;
       column-gap: 16px;
       padding: 12px 26px 12px 0;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+      border-bottom: 1px solid var(--soft);
       transition: border-color 180ms ease;
     }
     .work li::after {
@@ -227,7 +229,7 @@
         padding: 13px 2px;
         min-height: 48px;
         font-size: 16px;
-        border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+        border-bottom: 1px solid var(--soft);
         text-decoration: none;
       }
       .links a:last-child { border-bottom-color: transparent; }
@@ -250,10 +252,63 @@
       ul.fields { gap: 8px 20px; }
       ul.fields li { font-size: 16px; }
     }
+
+    html[data-theme="dark"] {
+      --bg: #1b1a18; --text: #ebe6dc; --muted: rgba(235,230,220,0.52);
+      --accent: #7fb2e5; --line: rgba(235,230,220,0.14); --soft: rgba(235,230,220,0.07);
+      color-scheme: dark;
+    }
+    :root { --soft: rgba(0,0,0,0.06); }
+    body { transition: background-color 220ms ease, color 220ms ease; }
+    a:visited { color: var(--text); }
+    .work li { border-bottom-color: var(--soft); }
+    .links a, .foot a { text-decoration-color: var(--line); }
+    .masthead { position: relative; }
+    .theme-toggle {
+      position: absolute; top: 24px; right: 32px;
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border: 1px solid var(--line); border-radius: 50%;
+      background: transparent; color: var(--muted); cursor: pointer; padding: 0;
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+    .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
+    .theme-toggle svg { width: 16px; height: 16px; }
+    .theme-toggle .moon { display: block; } .theme-toggle .sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .moon { display: none; }
+    html[data-theme="dark"] .theme-toggle .sun { display: block; }
+
+    .sites { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .site { border: 1px solid var(--line); padding: 18px 20px 16px; transition: border-color 180ms ease; }
+    .site:hover { border-color: var(--accent); }
+    .site > a { display: block; }
+    .site .name { font-family: var(--serif); font-size: 19px; }
+    .site .host { display: block; font-size: 11.5px; letter-spacing: 0.08em; color: var(--muted); margin-top: 2px; }
+    .site .desc { display: block; font-size: 13.5px; color: var(--muted); margin-top: 10px; line-height: 1.65; }
+    .site .sub { margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--soft); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .site .sub a { color: var(--muted); }
+    .site .sub a:hover { color: var(--accent); }
+    .site.wide { grid-column: 1 / -1; }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media print {
+      html, html[data-theme="dark"] { --bg:#fff; --text:#000; --muted:#555; --line:#ccc; --soft:#eee; --accent:#000; color-scheme: light; }
+      .theme-toggle { display: none; }
+    }
+    @media screen and (max-width: 900px) {
+      .theme-toggle { top: 16px; right: max(20px, env(safe-area-inset-right)); }
+      .sites { grid-template-columns: 1fr; gap: 12px; }
+      .site { padding: 16px 16px 14px; }
+      .work li:active, .links a:active { background: var(--soft); }
+      .links a { border-bottom-color: var(--soft); }
+    }
   </style>
 </head>
 <body>
   <header class="grid masthead">
+    <button class="theme-toggle" type="button" aria-label="切换深浅色 / Toggle dark mode" title="切换深浅色">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
     <div class="title">
       <h1>格理悟道</h1>
       <p class="sub">Andy Chen</p>
@@ -288,6 +343,21 @@
   <section class="grid row">
     <div class="label">
       <div class="num">03</div>
+      <h2>Sites</h2>
+    </div>
+    <div class="body">
+      <ul class="sites">
+        <li class="site wide"><a href="https://taoity.com/" target="_blank" rel="noopener noreferrer"><span class="name">Taoity</span><span class="host">taoity.com</span><span class="desc">人文 · 科学 · 技术。我的独立工作室，做软件、模拟系统和互动作品，关心历史、哲学，以及世界为什么这样复杂。</span></a>
+          <p class="sub"><a href="https://taoity.com/product" target="_blank" rel="noopener noreferrer">Iron and Emperors</a><a href="https://taoity.com/iron-lord" target="_blank" rel="noopener noreferrer">Iron Lord</a><a href="https://noema.taoity.com/" target="_blank" rel="noopener noreferrer">NOEMA</a><a href="https://polis.taoity.com/" target="_blank" rel="noopener noreferrer">POLIS</a><a href="https://forum.taoity.com/" target="_blank" rel="noopener noreferrer">论坛</a></p></li>
+        <li class="site"><a href="https://www.andyccr.com/" target="_blank" rel="noopener noreferrer"><span class="name">问道</span><span class="host">www.andyccr.com</span><span class="desc">现在的博客，简体、正體、English 三种版本。</span></a></li>
+        <li class="site"><a href="https://blog.andyccr.com/" target="_blank" rel="noopener noreferrer"><span class="name">格理悟道</span><span class="host">blog.andyccr.com</span><span class="desc">早年的 WordPress 博客，旧文都在这里。</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="grid row">
+    <div class="label">
+      <div class="num">04</div>
       <h2>Work</h2>
     </div>
     <div class="body">
@@ -303,14 +373,15 @@
 
   <section class="grid row">
     <div class="label">
-      <div class="num">04</div>
+      <div class="num">05</div>
       <h2>Elsewhere</h2>
     </div>
     <div class="body">
       <p class="links">
         <a href="https://github.com/Andyccr" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.andyccr.com/" target="_blank" rel="noopener noreferrer">问道</a>
-        <a href="https://andychen.net" target="_blank" rel="noopener noreferrer">andychen.net</a>
+                <a href="https://andychen.net" target="_blank" rel="noopener noreferrer">andychen.net</a>
+        <a href="https://andyccr.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+        <a href="https://github.com/Andyccr/WenTaotheme" target="_blank" rel="noopener noreferrer">WenTao 主题</a>
       </p>
     </div>
   </section>
@@ -319,5 +390,6 @@
     <span class="back"></span>
     <span class="copy">© Andy Chen</span>
   </footer>
+  <script>(function(){var b=document.querySelector('.theme-toggle'),r=document.documentElement,m=document.querySelector('meta[name=theme-color]');b.addEventListener('click',function(){var t=r.getAttribute('data-theme')==='dark'?'light':'dark';r.setAttribute('data-theme',t);if(m)m.content=t==='dark'?'#1b1a18':'#fcfcfc';try{localStorage.setItem('andyccr-theme',t);}catch(e){}});})();</script>
 </body>
 </html>
